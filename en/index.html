@@ -565,6 +565,8 @@ footer.dock .dock-credit{margin-left:auto;color:#8f88a3;font-size:13px}
 body.case-mode footer.dock{display:block!important}
 @media(max-width:700px){footer.dock .dock-credit{margin-left:0;flex-basis:100%}footer.dock .dock-k{flex-basis:100%}}
 @media(max-width:700px){body{padding-bottom:0!important}body.case-mode footer.dock{padding-bottom:calc(20px + env(safe-area-inset-bottom))}body:not(.case-mode) footer.dock{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+#explorar{border-bottom:0}
+@media(min-width:1200px){#contato .ct-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}
 /* menu inteiro visível com o seletor de idioma */
 @media (min-width:1240px){header .wrap{max-width:min(1280px,calc(100vw - 48px))}header nav a{padding:0 7px}header nav a::after{left:7px;right:7px}}
 @media (min-width:1240px) and (max-width:1319px){header nav a{padding:0 6px}header nav a::after{left:6px;right:6px}}
@@ -770,7 +772,7 @@ body.case-mode footer.dock{display:block!important}
  var hero=document.querySelector('.hero'),sob=document.getElementById('sobre'),des=document.getElementById('destaques'),com=document.getElementById('competencias'),exp=document.getElementById('experiencia'),tra=document.getElementById('trabalhos'),foot=document.querySelector('footer');
  edge(hero,'arc-up','var(--paper)');
   edge(com,'arc-up','#fbfaff');
-  var ct=document.getElementById('contato');if(ct&&!ct.hidden){edge(ct,'arc-down','#fbfaff')}else if(foot){foot.style.position='relative';edge(foot,'arc-down','#efebf7')}
+  var ct=document.getElementById('contato');if(ct&&!ct.hidden){edge(ct,'arc-down','#f4f1fa')}else if(foot){foot.style.position='relative';edge(foot,'arc-down','#efebf7')}
  /* entrada suave ao rolar */
  if(!RM&&'IntersectionObserver' in window){
   root.classList.add('fx');
