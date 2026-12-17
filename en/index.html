@@ -541,6 +541,8 @@ html.fx .rv:is(.stat,.num,.box){transition:opacity .7s ease var(--d,0s),translat
 .tabs [role=tab]:hover{background:#efe8fc;color:#2b1d4a}
 .tabs [role=tab][aria-selected=true]{background:#5b2bb8;color:#fff}
 .tabs [role=tab]:focus-visible{outline:2px solid #5b2bb8;outline-offset:2px}
+#explorar{overflow-x:clip}
+#explorar .tabpanel{touch-action:pan-y pinch-zoom}
 #explorar .tabpanel{background:transparent;padding:28px 0 0;border:0;overflow:visible}
 #explorar .tabpanel:before{display:none}
 #explorar .tabpanel[hidden]{display:none}
@@ -883,9 +885,17 @@ body.case-mode .btt{bottom:76px}
  var sec=document.getElementById('explorar');if(!sec)return;
  var tabs=[].slice.call(sec.querySelectorAll('[role=tab]')),K='kr-tab';
  function panel(t){return document.getElementById(t.getAttribute('aria-controls'))}
- function show(id,focus){var ok=false;tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;if(on)ok=true});if(!ok)return;
+ var cur=null,RMq=matchMedia('(prefers-reduced-motion:reduce)');
+ function idx(id){for(var i=0;i<tabs.length;i++)if(tabs[i].getAttribute('aria-controls')===id)return i;return -1}
+ function show(id,focus){var ni=idx(id);if(ni<0)return;var oi=cur===null?-1:idx(cur);
   tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panel(t).hidden=!on;if(on&&focus)t.focus()});
-  try{sessionStorage.setItem(K,id)}catch(e){}}
+  var pn=document.getElementById(id);
+  if(oi>=0&&oi!==ni&&!RMq.matches&&pn.animate){var d=ni>oi?1:-1;pn.animate([{transform:'translateX('+(d*56)+'px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})}
+  cur=id;try{sessionStorage.setItem(K,id)}catch(e){}}
+ // deslizar o dedo para trocar de aba (celular)
+ var sx=0,sy=0,tr=false;
+ sec.addEventListener('touchstart',function(e){if(!e.target.closest('.tabpanel')||e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;tr=true},{passive:true});
+ sec.addEventListener('touchend',function(e){if(!tr)return;tr=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6)return;var i=idx(cur)+(dx<0?1:-1);if(i<0||i>=tabs.length)return;show(tabs[i].getAttribute('aria-controls'));var top=sec.getBoundingClientRect().top;if(top<0)window.scrollTo({top:scrollY+top-64,behavior:RMq.matches?'instant':'smooth'})},{passive:true});
  function owner(el){var p=el&&el.closest?el.closest('#explorar .tabpanel'):null;return p?p.id:null}
  tabs.forEach(function(t,i){
   t.addEventListener('click',function(){show(t.getAttribute('aria-controls'))});
