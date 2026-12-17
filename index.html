@@ -528,6 +528,10 @@ body #competencias{background:var(--stars),#171323}
 body #contato{background:var(--stars),linear-gradient(125deg,#11101b,#241a3b)}
 body #case-view .case-hero{background:var(--stars),linear-gradient(125deg,#11101b,#241a3b)}
 body footer{background:var(--stars),#11101b}
+/* hover dos números com o mesmo ease dos CTAs (sem perder a entrada .rv) */
+.stat,.num,.box{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+html.fx .rv:is(.stat,.num,.box){transition:opacity .7s ease var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+@media (prefers-reduced-motion:reduce){html.fx .rv:is(.stat,.num,.box){transition:background-color .25s ease,border-color .25s ease}}
 /* menu inteiro visível com o seletor de idioma */
 @media (min-width:1240px){header .wrap{max-width:min(1280px,calc(100vw - 48px))}header nav a{padding:0 7px}header nav a::after{left:7px;right:7px}}
 @media (min-width:1240px) and (max-width:1319px){header nav a{padding:0 6px}header nav a::after{left:6px;right:6px}}
