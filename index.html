@@ -521,6 +521,10 @@ header nav+.lang-sw{margin-left:auto}
 header .btn-sm{order:1}
 header .wrap:has(.btn-sm) .lang-sw{margin-left:8px}
 .btn-cv svg{width:20px;height:20px;margin-right:8px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* botões do hero sempre na mesma linha no desktop */
+.hero .row{gap:10px}.hero .row .btn{padding:10px 14px;white-space:nowrap;font-size:15px}.hero .row .btn-cv svg{margin-right:6px;width:18px;height:18px}
+@media (max-width:1239px){.hero .row{gap:8px}.hero .row .btn{padding:8px 11px;font-size:14px}.hero .row .btn-cv svg{width:16px;height:16px;margin-right:5px}}
+@media (max-width:1100px){.hero .row .btn-cv svg{display:none}.hero .row .btn{padding:8px 10px}}
 </style></head><body><a class="skip" href="#topo">Pular para o conteúdo</a>
 <header><div class="wrap"><a class="logo" href="#topo">Kathleen Repasche</a><nav aria-label="Principal" id="menu-principal"><a href="#sobre">Sobre mim</a><a href="#destaques">Destaques</a><a href="#competencias">Competências</a><a href="#experiencia">Experiência</a><a href="#trabalhos">Mais trabalhos</a><a href="#artigos">Artigos</a><a href="#mentoria">Mentoria</a><a class="mob-only" href="#contato">Contato</a></nav><div class="lang-sw" role="group" aria-label="Idioma do site"><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="true" title="Português">PT</a><a href="en/" hreflang="en" lang="en" title="English">EN</a></div><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div></header>
 <main id="topo"><div class="hero"><div class="wrap"><div class="hero-grid"><div class="hero-text"><span class="mono eyebrow">Group Product Designer · DesignOps e liderança técnica de Design</span>
