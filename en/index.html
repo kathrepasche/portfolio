@@ -549,10 +549,9 @@ html.fx .rv:is(.stat,.num,.box){transition:opacity .7s ease var(--d,0s),translat
 #explorar .tabpanel>.wrap>h2,#explorar .tabpanel>.wrap>.eyebrow{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #explorar .tabpanel:focus{outline:none}
 @media(max-width:700px){#explorar{padding:56px 0 64px}.tabs{display:flex}.tabs [role=tab]{flex:1;padding:0 10px;font-size:14px}}
-/* rodapé fixo com contato */
-body{padding-bottom:56px}
-body footer.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:0;min-height:56px;display:flex;align-items:center;font-size:14px;line-height:20px}
-footer.dock .wrap{display:flex;align-items:center;gap:6px 14px;width:100%;min-height:56px}
+/* rodapé com contato (no fim da página) */
+body footer.dock{position:relative;padding:20px 0;font-size:14px;line-height:20px}
+footer.dock .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:48px}
 footer.dock .dock-k{color:#fff;font-weight:600;margin-right:4px}
 footer.dock .dock-l{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px;border-radius:6px;color:#e6dcff;text-decoration:none;transition:color .25s ease,background-color .25s ease}
 footer.dock .dock-l:hover{color:#fff;background:rgba(255,255,255,.08)}
@@ -560,25 +559,12 @@ footer.dock svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-widt
 footer.dock .dock-copy{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:-10px;border:0;border-radius:6px;background:transparent;color:#bfb3db;cursor:pointer;transition:color .25s ease,background-color .25s ease}
 footer.dock .dock-copy:hover{color:#fff;background:rgba(255,255,255,.08)}
 footer.dock a:focus-visible,footer.dock button:focus-visible{outline:2px solid #c7adff;outline-offset:2px}
-footer.dock .dock-msg{color:#c7adff;font-size:13px;min-width:0}
+footer.dock .dock-msg{color:#c7adff;font-size:13px}
 footer.dock .dock-msg:empty{display:none}
 footer.dock .dock-credit{margin-left:auto;color:#8f88a3;font-size:13px}
-body.case-mode footer.dock{display:flex!important}
-.btt{bottom:76px}
-body.case-mode .btt{bottom:76px}
-@media(max-width:1000px){footer.dock .dock-credit{display:none}}
-@media(max-width:700px){
- body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
- body footer.dock{bottom:calc(64px + env(safe-area-inset-bottom));min-height:48px;box-shadow:0 -6px 18px rgba(10,6,24,.3)}
- body.case-mode footer.dock{bottom:0;padding-bottom:env(safe-area-inset-bottom)}
- body.case-mode{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
- footer.dock .wrap{min-height:48px;gap:4px 8px;justify-content:center}
- footer.dock .dock-k{display:none}
- footer.dock .dock-l{font-size:13px;padding:0 4px}
- .btt{bottom:calc(132px + env(safe-area-inset-bottom))}
- body.case-mode .btt{bottom:calc(64px + env(safe-area-inset-bottom))}
-}
-@media(max-width:360px){footer.dock .dock-l svg{display:none}}
+body.case-mode footer.dock{display:block!important}
+@media(max-width:700px){footer.dock .dock-credit{margin-left:0;flex-basis:100%}footer.dock .dock-k{flex-basis:100%}}
+@media(max-width:700px){body{padding-bottom:0!important}body.case-mode footer.dock{padding-bottom:calc(20px + env(safe-area-inset-bottom))}body:not(.case-mode) footer.dock{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
 /* menu inteiro visível com o seletor de idioma */
 @media (min-width:1240px){header .wrap{max-width:min(1280px,calc(100vw - 48px))}header nav a{padding:0 7px}header nav a::after{left:7px;right:7px}}
 @media (min-width:1240px) and (max-width:1319px){header nav a{padding:0 6px}header nav a::after{left:6px;right:6px}}
